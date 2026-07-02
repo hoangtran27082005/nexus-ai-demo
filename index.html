@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI — Investor Demo</title>
+  <meta name="description" content="Nexus AI investor demo frontend for AI-powered career and study orientation." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.5Z"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M4 13h6v7H4v-7Zm10-9h6v16h-6V4ZM4 4h6v5H4V4Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H9l-5 5v-5a3 3 0 0 1-3-3V5h3Zm4 3h8v2H8V8Zm0 4h5v2H8v-2Z"/></symbol>
+    <symbol id="i-teacher" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 8-4v6h2V8L12 3Zm-5 9v4c0 2.2 2.7 4 5 4s5-1.8 5-4v-4l-5 2.5L7 12Z"/></symbol>
+    <symbol id="i-assessment" viewBox="0 0 24 24"><path d="M8 2h8l1 3h3v17H4V5h3l1-3Zm2 2-.3 1h4.6L14 4h-4Zm0 6h7v2h-7v-2Zm0 4h7v2h-7v-2ZM7 10h2v2H7v-2Zm0 4h2v2H7v-2Z"/></symbol>
+    <symbol id="i-mentor" viewBox="0 0 24 24"><path d="M16 11c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4ZM8 12c2 0 3.5-1.6 3.5-3.5S10 5 8 5 4.5 6.6 4.5 8.5 6 12 8 12Zm8 2c-3.3 0-6 1.7-6 3.8V21h12v-3.2c0-2.1-2.7-3.8-6-3.8ZM8 14c-2.9 0-5 1.4-5 3.2V21h5v-3.2c0-1.3.7-2.5 2-3.4-.6-.2-1.3-.4-2-.4Z"/></symbol>
+    <symbol id="i-prediction" viewBox="0 0 24 24"><path d="M4 19h17v2H2V3h2v16Zm2-2V9h4v8H6Zm6 0V5h4v12h-4Zm6 0v-6h4v6h-4Z"/></symbol>
+    <symbol id="i-roadmap" viewBox="0 0 24 24"><path d="M6 4h7a4 4 0 0 1 0 8H9a2 2 0 0 0 0 4h9v-2l4 3-4 3v-2H9a4 4 0 0 1 0-8h4a2 2 0 0 0 0-4H6v2L2 5l4-3v2Z"/></symbol>
+    <symbol id="i-insights" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2Zm-4 18h8v2H8v-2Zm2-6.3A5 5 0 1 1 14 13v3h-4v-2.3Z"/></symbol>
+    <symbol id="i-business" viewBox="0 0 24 24"><path d="M9 4V2h6v2h5a2 2 0 0 1 2 2v5h-8v-2h-4v2H2V6a2 2 0 0 1 2-2h5Zm4 0v0h-2v0h2ZM2 13h8v2h4v-2h8v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .8-5.2 4.7 1.4 6.9-6.2-3.5L5.8 21l1.4-6.9L2 9.4l7-.8L12 2Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 2h2v3h6V2h2v3h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3V2Zm13 8H4v10h16V10Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm3.7 7.3 1.4 1.4-5.8 5.8-3.4-3.4 1.4-1.4 2 2 4.4-4.4Z"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">N</div>
+        <div>
+          <h1>Nexus AI</h1>
+          <span>Career Intelligence Platform</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-page="home"><svg><use href="#i-home"></use></svg><span>Home</span></a>
+        <a href="#dashboard" class="nav-link" data-page="dashboard"><svg><use href="#i-dashboard"></use></svg><span>Dashboard</span></a>
+        <a href="#assessment" class="nav-link" data-page="assessment"><svg><use href="#i-assessment"></use></svg><span>Assessment</span></a>
+        <a href="#chatbot" class="nav-link" data-page="chatbot"><svg><use href="#i-chat"></use></svg><span>AI Chatbot</span></a>
+        <a href="#teacher" class="nav-link" data-page="teacher"><svg><use href="#i-teacher"></use></svg><span>AI Teacher</span></a>
+        <a href="#mentors" class="nav-link" data-page="mentors"><svg><use href="#i-mentor"></use></svg><span>Mentor Network</span></a>
+        <a href="#prediction" class="nav-link" data-page="prediction"><svg><use href="#i-prediction"></use></svg><span>Market Signals</span></a>
+        <a href="#roadmap" class="nav-link" data-page="roadmap"><svg><use href="#i-roadmap"></use></svg><span>Roadmap</span></a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="live-dot"></span>
+        <p>Investor Demo</p>
+        <strong>Frontend prototype</strong>
+        <small>HTML · CSS · JavaScript</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="top-title">
+          <p class="eyebrow">Creative Project 2026 · DOMINATOR · VKU & KMUTNB</p>
+          <h2 id="pageTitle">AI-Powered Career & Study Orientation</h2>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="roleBtn">Role: <span id="roleBadge">Student</span></button>
+          <button class="primary-btn" onclick="showPage('mentors')">Connect Mentor</button>
+        </div>
+      </header>
+
+      <section id="home" class="page active-page">
+        <div class="hero-pro">
+          <div class="hero-content">
+            <span class="pill">AI + Labor Market Data + Human Mentor Network</span>
+            <h1>Smarter career decisions, backed by data and experts.</h1>
+            <p>
+              Nexus AI helps students and parents discover suitable study paths, career directions, and future skills through a professional AI orientation platform that also connects users with verified mentors and industry experts.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-btn large" onclick="showPage('assessment')">Start AI Assessment</button>
+              <button class="secondary-btn large" onclick="showPage('mentors')">Explore Mentor Network</button>
+            </div>
+            <div class="trust-row">
+              <div><strong>86%</strong><span>Sample career-fit score</span></div>
+              <div><strong>24/7</strong><span>AI guidance</span></div>
+              <div><strong>4.9★</strong><span>Top mentor rating</span></div>
+            </div>
+          </div>
+          <div class="product-mockup">
+            <div class="mockup-header"><span></span><span></span><span></span></div>
+            <div class="mockup-title">Nexus AI Career Console</div>
+            <div class="mockup-card highlight">
+              <div class="icon-badge"><svg><use href="#i-prediction"></use></svg></div>
+              <div><strong>Future Opportunity</strong><small>UX/Product + AI workflow roles are trending up</small></div>
+              <b>High</b>
+            </div>
+            <div class="mockup-grid">
+              <div><span>Major Fit</span><strong>86%</strong></div>
+              <div><span>Skill Gap</span><strong>36%</strong></div>
+            </div>
+            <div class="mentor-mini">
+              <div class="avatar avatar-blue">UX</div>
+              <div><strong>Senior UX Mentor</strong><small>Available today · 4.9 rating</small></div>
+              <button onclick="showPage('mentors')">Connect</button>
+            </div>
+            <div class="mockup-lines"><i style="width:90%"></i><i style="width:78%"></i><i style="width:63%"></i></div>
+          </div>
+        </div>
+
+        <div class="role-panel glass-card">
+          <div>
+            <p class="eyebrow">Personalized onboarding</p>
+            <h3>Who are you using Nexus AI for?</h3>
+            <p>Choose a role to preview the tailored product experience for students and parents.</p>
+          </div>
+          <div class="role-buttons">
+            <button class="role-card selected" data-role="Student">
+              <svg><use href="#i-teacher"></use></svg>
+              <strong>I am a Student</strong>
+              <small>Find majors, skills, roadmaps, mentors, and career fit.</small>
+            </button>
+            <button class="role-card" data-role="Parent">
+              <svg><use href="#i-shield"></use></svg>
+              <strong>I am a Parent</strong>
+              <small>Understand your child, compare choices, and connect experts.</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card"><svg><use href="#i-chat"></use></svg><h3>AI Chatbot</h3><p>Instant answers about majors, jobs, schools, skills, and future opportunities.</p></article>
+          <article class="feature-card"><svg><use href="#i-teacher"></use></svg><h3>AI Virtual Teacher</h3><p>Guided consultation that asks follow-up questions and explains options clearly.</p></article>
+          <article class="feature-card"><svg><use href="#i-mentor"></use></svg><h3>Mentor Bridge</h3><p>Connect directly with highly rated mentors, lecturers, seniors, and experts.</p></article>
+          <article class="feature-card"><svg><use href="#i-prediction"></use></svg><h3>Career Prediction</h3><p>Summarizes labor-market signals and expert views into practical career advice.</p></article>
+        </div>
+      </section>
+
+      <section id="dashboard" class="page">
+        <div class="section-head">
+          <p class="eyebrow">Personalized intelligence</p>
+          <h2><span id="roleLabel">Student</span> Dashboard</h2>
+          <p>Professional demo of how Nexus AI turns user profile data into career recommendations, mentor matches, and action plans.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>Career Fit</span><strong>86%</strong><p>Strong fit with UX/UI, Business Analyst, and Digital Product roles.</p></div>
+          <div class="stat-card"><span>Market Alignment</span><strong>High</strong><p>Recommended paths match rising demand for digital and AI-enabled skills.</p></div>
+          <div class="stat-card"><span>Mentor Match</span><strong>3</strong><p>Verified experts available for personalized consultation this week.</p></div>
+          <div class="stat-card"><span>Wrong-turn Risk</span><strong class="safe">Low</strong><p>Low mismatch if the user follows recommended exploration and skill plan.</p></div>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title"><h3>Top Recommended Paths</h3><button class="tiny-btn" onclick="showPage('roadmap')">View roadmap</button></div>
+            <div class="path-item"><span>01</span><div><strong>UX/UI Designer</strong><small>Creative thinking + technology + user research</small></div><b>91%</b></div>
+            <div class="path-item"><span>02</span><div><strong>Business Analyst</strong><small>Problem solving + communication + data</small></div><b>84%</b></div>
+            <div class="path-item"><span>03</span><div><strong>Digital Product Manager</strong><small>Strategy + customer insight + execution</small></div><b>79%</b></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><h3>AI Explanation</h3><span class="verified">Explainable</span></div>
+            <p class="soft-text">Nexus AI compares interests, academic profile, self-assessment answers, mentor knowledge, and labor-market signals to recommend practical career directions.</p>
+            <div class="progress-row"><span>Creativity</span><div><i style="width:88%"></i></div></div>
+            <div class="progress-row"><span>Logic</span><div><i style="width:72%"></i></div></div>
+            <div class="progress-row"><span>Communication</span><div><i style="width:80%"></i></div></div>
+            <div class="progress-row"><span>Market Demand</span><div><i style="width:91%"></i></div></div>
+          </div>
+        </div>
+        <div class="three-col compact-top">
+          <div class="mini-panel"><svg><use href="#i-assessment"></use></svg><strong>Assessment completed</strong><span>Profile quality: 92%</span></div>
+          <div class="mini-panel"><svg><use href="#i-calendar"></use></svg><strong>Next mentor session</strong><span>Available: Today 19:30</span></div>
+          <div class="mini-panel"><svg><use href="#i-insights"></use></svg><strong>New expert advice</strong><span>12 new insights this week</span></div>
+        </div>
+      </section>
+
+      <section id="assessment" class="page">
+        <div class="section-head">
+          <p class="eyebrow">Step 1 · Data collection</p>
+          <h2>Career Assessment</h2>
+          <p>The assessment collects practical signals about interests, strengths, goals, learning style, and family expectations.</p>
+        </div>
+        <div class="assessment-shell">
+          <div class="assessment-progress"><span style="width:68%"></span></div>
+          <div class="assessment-grid">
+            <div class="question-card"><label>1. Which area attracts you the most?</label><select><option>Technology and innovation</option><option>Business and management</option><option>Design and creativity</option><option>Education and social impact</option></select></div>
+            <div class="question-card"><label>2. What is your strongest ability?</label><select><option>Creative thinking</option><option>Logical analysis</option><option>Communication</option><option>Leadership</option></select></div>
+            <div class="question-card"><label>3. What do you care about most?</label><select><option>Future income</option><option>Job stability</option><option>Creative freedom</option><option>Social contribution</option></select></div>
+            <div class="question-card"><label>4. Preferred learning style?</label><select><option>Project-based learning</option><option>Reading and research</option><option>Group discussion</option><option>Practical internship</option></select></div>
+            <div class="question-card"><label>5. What kind of work environment do you prefer?</label><select><option>Creative team and product building</option><option>Structured corporate environment</option><option>Independent research work</option><option>Client-facing consulting role</option></select></div>
+            <div class="question-card"><label>6. Current biggest concern?</label><select><option>I do not know which major fits me</option><option>My parents and I disagree</option><option>I lack real career information</option><option>I am afraid of choosing the wrong path</option></select></div>
+          </div>
+          <button class="primary-btn large" id="generateReport">Generate AI Career Report</button>
+          <div class="report-box hidden" id="reportBox">
+            <div class="report-header"><h3>Sample AI Report</h3><span>Generated from demo profile</span></div>
+            <p>Nexus AI recommends exploring <strong>UX/UI Design</strong>, <strong>Business Analyst</strong>, and <strong>Digital Product Management</strong>. These paths match creative thinking, communication, technology interest, and current digital market demand.</p>
+            <div class="report-actions"><button class="secondary-btn" onclick="showPage('mentors')">Match with mentor</button><button class="ghost-btn" onclick="showToast('Demo PDF report prepared')">Export report</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chatbot" class="page">
+        <div class="section-head">
+          <p class="eyebrow">Feature demo · AI layer</p>
+          <h2>AI Chatbot</h2>
+          <p>Ask quick questions and receive structured guidance. Demo responses simulate how Nexus AI combines user profile, market data, and mentor knowledge.</p>
+        </div>
+        <div class="chat-layout">
+          <div class="chat-box">
+            <div class="chat-toolbar"><span class="online-dot"></span><strong>Nexus AI Career Assistant</strong><small>Connected to demo knowledge base</small></div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="msg bot"><strong>Nexus AI</strong><p>Hello! Ask me about your major, career path, skills, mentor options, or future opportunities.</p></div>
+            </div>
+            <form class="chat-input" id="chatForm"><input id="chatInput" type="text" placeholder="Example: Should I choose IT or Marketing?" /><button type="submit">Send</button></form>
+          </div>
+          <div class="panel quick-prompts">
+            <h3>Suggested investor-demo prompts</h3>
+            <button data-prompt="What major should I choose if I like creativity and technology?">Creative + Technology</button>
+            <button data-prompt="What skills do I need to become a Data Analyst?">Data Analyst Skills</button>
+            <button data-prompt="How can parents support a child choosing a career?">Parent Guidance</button>
+            <button data-prompt="Recommend a mentor for UX/UI career orientation.">Find a Mentor</button>
+            <button data-prompt="Predict future opportunities for UX/UI design.">Career Prediction</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="teacher" class="page">
+        <div class="section-head">
+          <p class="eyebrow">Guided AI counseling</p>
+          <h2>AI Virtual Teacher</h2>
+          <p>A simulated AI lecturer experience that gives direct, structured career advice and prepares users before meeting a human mentor.</p>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar">
+            <div class="avatar-face">AI</div>
+            <span>AI Lecturer Online</span>
+            <small>Career counseling session · 12 minutes</small>
+          </div>
+          <div class="teacher-content">
+            <div class="session-bar"><span>Goal: Discover suitable major</span><b>Step 2 / 4</b></div>
+            <h3>Consultation Session</h3>
+            <p id="teacherText">Welcome. I will help you identify your strengths, interests, risks, and suitable study-career directions. Choose a consultation topic to begin.</p>
+            <div class="consult-options">
+              <button data-advice="You seem interested in creative and technology-related fields. I recommend exploring UX/UI Design, Game Design, Product Design, and Digital Marketing. Start by building a small portfolio and learning basic user research.">I like creativity + technology</button>
+              <button data-advice="If you are unsure between IT and Business, Business Analyst or Product Management may be a suitable bridge. These careers require communication, analytical thinking, and understanding both users and technology.">I am between IT and Business</button>
+              <button data-advice="For parents, the best support is to help your child explore, test, and compare options instead of forcing one path. Use data, mentor advice, and short experiments such as workshops or mini projects.">Parent consultation</button>
+              <button data-advice="A wrong-turn risk appears when the chosen major conflicts with interest, ability, or market reality. Nexus AI reduces this risk by comparing profile data with job requirements and expert insights.">Explain wrong-turn prediction</button>
+            </div>
+            <div class="teacher-actions"><button class="primary-btn" onclick="showPage('mentors')">Continue with human mentor</button><button class="ghost-btn" onclick="showToast('Session summary saved to dashboard')">Save summary</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mentors" class="page">
+        <div class="section-head wide-head">
+          <div>
+            <p class="eyebrow">Key value · Human expert bridge</p>
+            <h2>Verified Mentor Network</h2>
+            <p>Nexus AI is not only an AI advice tool. It is a bridge that connects students and parents with highly rated mentors, lecturers, seniors, and industry experts for practical, field-specific consultation.</p>
+          </div>
+          <button class="primary-btn" onclick="openBookingByTopMentor()">Book top-rated mentor</button>
+        </div>
+        <div class="mentor-controls">
+          <div class="search-box"><svg><use href="#i-mentor"></use></svg><input id="mentorSearch" type="search" placeholder="Search mentor by field, skill, or name..." /></div>
+          <div class="filter-tabs" id="mentorFilters">
+            <button class="active" data-filter="All">All</button>
+            <button data-filter="Design">Design</button>
+            <button data-filter="Business">Business</button>
+            <button data-filter="AI/Data">AI/Data</button>
+            <button data-filter="Marketing">Marketing</button>
+            <button data-filter="Education">Education</button>
+          </div>
+        </div>
+        <div class="mentor-grid pro" id="mentorGrid"></div>
+        <div class="mentor-value-strip">
+          <div><svg><use href="#i-shield"></use></svg><strong>Verified profiles</strong><span>Every mentor has expertise, field, and rating signals.</span></div>
+          <div><svg><use href="#i-star"></use></svg><strong>Quality ranking</strong><span>High-rated advice is surfaced first for better trust.</span></div>
+          <div><svg><use href="#i-calendar"></use></svg><strong>Direct consultation</strong><span>Users can book a session from AI recommendations.</span></div>
+        </div>
+      </section>
+
+      <section id="prediction" class="page">
+        <div class="section-head">
+          <p class="eyebrow">Market intelligence</p>
+          <h2>Career Prediction Engine</h2>
+          <p>Demo visualization of how Nexus AI may summarize job-market signals, expert comments, and future opportunity trends.</p>
+        </div>
+        <div class="prediction-grid">
+          <div class="panel prediction-card high"><h3>High Growth</h3><strong>AI & Data Careers</strong><p>Growing demand for data literacy, automation, and AI-assisted workflows.</p><span>Market signal: + strong</span></div>
+          <div class="panel prediction-card mid"><h3>Strong Fit</h3><strong>UX/UI & Product</strong><p>Good match for students who combine creativity, empathy, and technology.</p><span>Fit signal: 91%</span></div>
+          <div class="panel prediction-card low"><h3>Risk Warning</h3><strong>Trend-only Choices</strong><p>Choosing a major only because it is popular may increase mismatch risk.</p><span>Risk signal: medium</span></div>
+        </div>
+        <div class="two-col compact-top">
+          <div class="panel"><h3>Labor-market signal demo</h3><div class="bar-chart"><span style="height:55%"></span><span style="height:70%"></span><span style="height:82%"></span><span style="height:65%"></span><span style="height:92%"></span></div><p class="soft-text">Nexus AI translates market data into guidance that students and parents can understand.</p></div>
+          <div class="panel"><h3>Expert interpretation</h3><ul class="clean-list"><li>AI/Data roles require portfolio and continuous learning.</li><li>Design/Product roles reward empathy and problem-solving.</li><li>Business/Marketing roles are stronger when paired with data skills.</li><li>Students should test interest through projects before choosing a major.</li></ul></div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="page">
+        <div class="section-head">
+          <p class="eyebrow">Action plan</p>
+          <h2>Personalized Career Roadmap</h2>
+          <p>A sample roadmap showing how Nexus AI converts assessment, AI advice, and mentor guidance into concrete next steps.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item"><span>Month 1</span><h3>Understand Yourself</h3><p>Complete assessment, identify strengths/weaknesses, and compare top career groups.</p><button onclick="showPage('assessment')">Open assessment</button></div>
+          <div class="timeline-item"><span>Month 2-3</span><h3>Explore Career Fields</h3><p>Talk with AI Teacher, read mentor advice, and compare 3 suitable career paths.</p><button onclick="showPage('teacher')">Meet AI teacher</button></div>
+          <div class="timeline-item"><span>Month 4-6</span><h3>Build Mini Portfolio</h3><p>Complete small projects, join workshops, and test real interest through practice.</p><button onclick="showToast('Portfolio checklist opened')">View checklist</button></div>
+          <div class="timeline-item"><span>Month 7+</span><h3>Track & Improve</h3><p>Update profile, review progress, and adjust roadmap based on market and mentor data.</p><button onclick="showPage('dashboard')">Track progress</button></div>
+        </div>
+      </section>
+
+      <section id="insights" class="page">
+        <div class="section-head">
+          <p class="eyebrow">Knowledge base</p>
+          <h2>Expert Insight Library</h2>
+          <p>Curated, rated, and searchable advice from mentors and lecturers. This content strengthens the AI knowledge base and helps users learn from real experience.</p>
+        </div>
+        <div class="insight-grid">
+          <article class="insight-card"><span>UX/UI</span><h3>Do not choose design only because you can draw.</h3><p>Good UX requires research, problem framing, user testing, and communication.</p><small>Senior UX Designer · 4.9 rating</small></article>
+          <article class="insight-card"><span>AI/Data</span><h3>Data careers are not only about tools.</h3><p>Students should learn statistics, business questions, storytelling, and ethical AI usage.</p><small>AI Lecturer · 4.9 rating</small></article>
+          <article class="insight-card"><span>Business</span><h3>Business Analyst is a bridge role.</h3><p>It is suitable for students who like both communication and technology.</p><small>BA Mentor · 4.8 rating</small></article>
+          <article class="insight-card"><span>Parent</span><h3>Parents should support exploration.</h3><p>Data and mentor conversations help families discuss careers without pressure.</p><small>Career Counselor · 4.8 rating</small></article>
+        </div>
+      </section>
+
+      <section id="business" class="page">
+        <div class="section-head">
+          <p class="eyebrow">Investor view</p>
+          <h2>Business Model Snapshot</h2>
+          <p>Nexus AI creates value through AI-powered career guidance, mentor connections, subscription revenue, and school partnerships.</p>
+        </div>
+        <div class="bmc-grid">
+          <div class="bmc-card"><h3>Customers</h3><p>Students, parents, schools, career centers, mentors, lecturers.</p></div>
+          <div class="bmc-card"><h3>Value</h3><p>Personalized AI + human expert guidance for safer career decisions.</p></div>
+          <div class="bmc-card"><h3>Channels</h3><p>Website, app, schools, workshops, social media, parent communities.</p></div>
+          <div class="bmc-card"><h3>Revenue</h3><p>Freemium, premium subscription, mentor booking commission, B2B school licensing.</p></div>
+          <div class="bmc-card"><h3>Resources</h3><p>AI models, career data, mentor network, engineering team, school partners.</p></div>
+          <div class="bmc-card"><h3>Costs</h3><p>AI/cloud, product team, data curation, mentor fees, marketing, compliance.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="booking-modal hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <div class="modal-head">
+        <div class="avatar avatar-blue" id="modalAvatar">UX</div>
+        <div>
+          <p class="eyebrow">Direct mentor connection</p>
+          <h3 id="bookingTitle">Book consultation</h3>
+          <span id="modalMeta">Verified mentor · 4.9 rating</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <label>Consultation topic</label>
+        <select id="bookingTopic"><option>Major and career orientation</option><option>Portfolio review</option><option>Parent consultation</option><option>Skill roadmap planning</option></select>
+        <label>Preferred time</label>
+        <select id="bookingTime"><option>Today · 19:30 - 20:00</option><option>Tomorrow · 09:00 - 09:30</option><option>Saturday · 14:00 - 14:45</option></select>
+        <div class="connection-summary"><strong>What users receive</strong><p>Live consultation, AI profile summary, mentor notes, recommended next steps, and follow-up roadmap.</p></div>
+      </div>
+      <div class="modal-actions"><button class="secondary-btn" id="startCallBtn">Start demo call</button><button class="primary-btn" id="confirmBookingBtn">Confirm booking</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+  <script src="app.js"></script>
+</body>
+</html>
